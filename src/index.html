@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; img-src 'self' blob: data:; style-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Convert images, PDFs, and flattened PowerPoint files into editable slides. ILovePPT never uploads your files or saves them to browser storage.">
+  <title>ILovePPT · Images and PDFs to editable PowerPoint</title>
+  <link rel="icon" type="image/svg+xml" href="./logo.svg">
+  <link rel="stylesheet" href="./app.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to converter</a>
+  <header>
+    <div class="header-inner">
+      <a class="wordmark" href="./"><img src="./logo.svg" width="24" height="24" alt="">ILovePPT</a>
+    </div>
+  </header>
+  <main id="main">
+    <div class="workspace">
+      <section class="intro" aria-labelledby="title">
+        <h1 id="title">Editable PowerPoint <span>from images and PDFs</span></h1>
+        <p class="lede">Get a PowerPoint with shapes and pictures you can move, plus editable English text if you choose.</p>
+        <div id="converter-root"></div>
+      </section>
+      <div class="artwork" aria-hidden="true">
+        <div class="art-board">
+          <div class="source-sheet">
+            <div class="sheet-fold"></div>
+            <div class="sheet-lines"><i></i><i></i><i></i></div>
+            <div class="sheet-blocks"><i></i><i></i><i></i></div>
+          </div>
+          <svg class="conversion-arrow" width="76" height="48" viewBox="0 0 76 48" fill="none" aria-hidden="true">
+            <path d="M4 40c13-22 34-28 61-20m-7-10 8 10-12 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="result-slide">
+            <div class="result-top"><i></i><i></i><i></i></div>
+            <div class="result-body">
+              <span class="result-title"></span>
+              <span class="result-caption"></span>
+              <div class="result-shapes">
+                <span class="result-shape first"></span>
+                <span class="result-shape selected-shape"><i></i><i></i><i></i><i></i></span>
+                <span class="result-shape last"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
+

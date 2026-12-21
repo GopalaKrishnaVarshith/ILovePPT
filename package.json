@@ -1,0 +1,30 @@
+{
+  "name": "image-to-ppt-browser",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node test/graphics.mjs && node test/text.test.mjs",
+    "build": "node build.mjs",
+    "preview": "node preview.mjs"
+  },
+  "dependencies": {
+    "@astryxdesign/core": "0.7.31",
+    "@astryxdesign/theme-neutral": "0.7.31",
+    "@fontsource-variable/instrument-sans": "5.3.1",
+    "@stylexjs/stylex": "0.19.2",
+    "@techstark/opencv-js": "4.12.0-release.1",
+    "@tesseract.js-data/eng": "1.0.0",
+    "fflate": "0.8.2",
+    "pdfjs-dist": "6.5.438",
+    "pptxgenjs": "4.0.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tesseract.js": "7.0.0",
+    "tesseract.js-core": "7.0.0"
+  },
+  "devDependencies": {
+    "@astryxdesign/cli": "0.7.31",
+    "esbuild": "0.28.2"
+  }
+}

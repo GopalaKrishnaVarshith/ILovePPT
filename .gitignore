@@ -1,0 +1,8 @@
+node_modules/
+site/
+site-graphics/
+test-output/
+benchmark-browser.pptx
+Image-to-PPT-Pages*.zip
+ILovePPT-*.zip
+graphify-out/

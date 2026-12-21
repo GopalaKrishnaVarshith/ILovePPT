@@ -1,0 +1,5 @@
+node_modules/
+site/
+site-graphics/
+test-output/
+graphify-out/
