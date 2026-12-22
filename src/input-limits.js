@@ -50,8 +50,9 @@ export async function readImageSize(blob,{signal}={}) {
   if(bytes.byteLength>=20&&bytes.getUint32(0)===0x52494646&&bytes.getUint32(8)===0x57454250) {
     const length=bytes.getUint32(16,true);
     const type=bytes.getUint32(12);
+    const word24=offset=>bytes.getUint8(offset)+(bytes.getUint16(offset+1,true)<<8);
     if(type===0x56503858&&length>=10&&bytes.byteLength>=30) { // VP8X
-      return {width:(bytes.getUint32(23,true)>>>8)+1,height:(bytes.getUint32(26,true)>>>8)+1};
+      return {width:word24(24)+1,height:word24(27)+1};
     }
     if(type===0x5650384c&&length>=5&&bytes.byteLength>=25&&bytes.getUint8(20)===0x2f) { // VP8L
       const dims=bytes.getUint32(21,true);

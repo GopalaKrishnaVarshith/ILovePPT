@@ -468,6 +468,37 @@ function photoAndMarks(cv,source,plate,objects,lines,backdrop,gradient) {
   } finally {mask.delete();sealed.delete();kernel.delete();}
 }
 
+// A verified simple shape owns its antialiased source edge as well as its fitted
+// interior. Leave nearby pixels that do not look like a blend with its backing.
+function claimDetailFringe(pixels,shape,used,claimed,cleanData) {
+  const {x,y,w,h,mask,enamelBacking}=shape,{width,height,data}=pixels;
+  const pad=3,fill=rgb(parseInt(shape.fill,16)),bg=rgb(parseInt(shape.bg,16));
+  const part=(u,v)=>u>=0&&u<w&&v>=0&&v<h&&mask[v*w+u]>=45;
+  for(let v=Math.max(-pad,-y);v<Math.min(h+pad,height-y);v++)for(let u=Math.max(-pad,-x);u<Math.min(w+pad,width-x);u++) {
+    const i=(y+v)*width+x+u;
+    const edge=(Math.max(0,Math.min(h-1,v))*w+Math.max(0,Math.min(w-1,u)))*3;
+    const behind=enamelBacking?.subarray(edge,edge+3)||bg;
+    if(!part(u,v)) {
+      let nearby=false;
+      for(let dy=-pad;dy<=pad&&!nearby;dy++)for(let dx=-pad;dx<=pad;dx++) {
+        if(dx*dx+dy*dy<=pad*pad&&part(u+dx,v+dy)){nearby=true;break;}
+      }
+      if(!nearby)continue;
+      const at=i*4;
+      let energy=0,projection=0;
+      for(let c=0;c<3;c++) {
+        const change=fill[c]-behind[c];
+        energy+=change*change;
+        projection+=(data[at+c]-behind[c])*change;
+      }
+      const alpha=projection/energy;
+      if(!Number.isFinite(alpha)||alpha<.035||alpha>1.13||
+        fill.some((value,c)=>Math.abs(data[at+c]-behind[c]-(value-behind[c])*alpha)>14))continue;
+    }
+    used[i]=1;
+    if(!claimed[i])cleanData.data.set(behind,i*4);
+  }
+}
 function materialize(cv,pixels,shapes,graphics,lines,backdrop,gradient,photoMattes=[]) {
   const {width,height}=pixels,base=canvasFromPixels(pixels);
   const render=surface(width,height),ctx=context(render);
@@ -531,6 +562,9 @@ function materialize(cv,pixels,shapes,graphics,lines,backdrop,gradient,photoMatt
   const cleanData=context(base).getImageData(0,0,width,height);
   for(let i=0;i<claimed.length;i++)if(!claimed[i])cleanData.data.set(cleaned.data.subarray(i*4,i*4+3),i*4);
   const used=new Uint8Array(claimed.length);
+  for(const shape of shapes) {
+    if(shape.enamelPrimary||shape.name==='Recovered status dot')claimDetailFringe(pixels,shape,used,claimed,cleanData);
+  }
   const cutouts=[];
   for(const image of images) {
     const matte=image.matteBackground;
