@@ -91,6 +91,26 @@ h1 span { display: block; color: #65409c; font-size: .86em; line-height: 1.13; }
   border-radius: 8px;
 }
 .feedback { margin-top: 12px; }
+.conversion-details {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+  font-size: .86rem;
+}
+.conversion-details summary { cursor: pointer; font-weight: 620; }
+.conversion-details summary:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
+.conversion-details ul { margin: 4px 0 0; padding: 0; list-style: none; }
+.conversion-details li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.conversion-details .conversion-filename, .conversion-details small { display: block; color: var(--muted); }
 .feedback[role="alert"] > .astryx-banner,
 .feedback[role="alert"] .astryx-banner {
   border: 1px solid #e6c9d1;

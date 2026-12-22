@@ -8,13 +8,19 @@ The interface uses Astryx components with a violet theme. It builds to static fi
 
 ## Convert a file
 
-1. Choose a PDF, a flattened PPTX, or up to 30 PNG, JPG, or WebP images. The total selection limit is 40 MB.
-2. Turn on **Recover editable English text** if you want the app to read the lettering.
-3. Select **Download PowerPoint**. Conversion starts immediately and downloads the .pptx when it finishes.
+1. Choose up to 30 PNG, JPG, or WebP images, one PDF, or one flattened PPTX. The total selection limit is 50 MB.
+2. Turn on **Recover editable English text** to use the bundled offline OCR. It checks the full slide and retries small text regions, including labels inside colored badges.
+3. Select **Download PowerPoint**. Conversion starts immediately and downloads the .pptx when it finishes. Use **Cancel** to stop a conversion and keep your selection. Expand **Slide details** for the results of a batch and any skipped images.
 
 A PDF can contain up to 30 pages. The app renders each page with PDF.js and tries to rebuild its graphics. Use the English text option to recover visible words. This workflow recreates the visible pages as slides. Embedded PDF form fields and PDF interactivity are outside the converter’s scope. Password-protected PDFs need to be unlocked before use.
 
 Editable content in a mixed PowerPoint is preserved. The converter rebuilds slides that consist of a single slide-sized picture. When it cannot recover an object from a page, it keeps that page as an image. Complex artwork and some lettering may remain embedded in pictures.
+
+The layered reconstruction detects flat and linear-gradient fills, rounded cards, short strokes, chart fills and tracks, clipped pictures, wordmarks, and aligned table grids. Where the visible edges support it, the converter reconstructs the parts of a shape hidden by an overlap. Clipped emblems can become groups of independently editable native shapes, and photo cutouts can move separately from their reconstructed backing. Recognized table cells can be edited individually. Simple bar charts with clearly recovered labels, values, and scale support PowerPoint’s **Edit Data** command. Other charts can be recovered as editable shapes. Offline OCR checks fragmented measurements, signs, and units against source pixels where possible.
+
+Supported PDF pages recover original vector paths and, when text recovery is enabled, original text. On mixed pages, supported regions can stay native alongside raster patches for effects such as isolated transparency and dashed strokes. Scans and pages requiring a full-page fallback go through image reconstruction. Review dense tables, measurements, and complex overlaps after conversion.
+
+The converter also checks decoded image dimensions to keep browser memory bounded. If a very high-resolution image exceeds that limit, resize it before converting.
 
 ## Run locally
 

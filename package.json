@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node test/graphics.mjs && node test/text.test.mjs",
+    "test": "node test/graphics.mjs && node test/text.test.mjs && node test/general-text.test.mjs && node test/ocr-crop-selection.test.mjs && node test/ocr-whole-line.test.mjs && node test/ocr-endmark.test.mjs && node test/ocr-numeric-symbols.test.mjs && node test/raster-text-style.test.mjs && node test/raster-text-runs.test.mjs && node test/layered.test.mjs && node test/structural-layout.test.mjs && node test/occluded-shapes.test.mjs && node test/photo-matte.test.mjs && node test/enamel-graphics.test.mjs && node test/raster-detail.test.mjs && node test/graphic-details.test.mjs && node test/reconstruction-quality.test.mjs && node test/table-recovery.test.mjs && node --test test/chart-recovery.test.mjs && node test/pdf-native.test.mjs && node test/input-limits.test.mjs && node test/batch-runtime.test.mjs",
     "build": "node build.mjs",
     "preview": "node preview.mjs"
   },

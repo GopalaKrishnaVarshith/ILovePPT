@@ -1,12 +1,17 @@
+import { assertDecodableImage } from './input-limits.js';
+
 const canvasOf = (width,height) => typeof document==='undefined' ? new OffscreenCanvas(width,height) : Object.assign(document.createElement('canvas'),{width,height});
 const context = canvas => canvas.getContext('2d',{willReadFrequently:true});
 const clamp = (value,min,max) => Math.max(min,Math.min(max,value));
 
 export const toPng = canvas => new Promise((resolve,reject) => canvas.toBlob(blob => blob ? resolve(blob) : reject(Error('Could not encode the slide image.')),'image/png'));
 
-export async function sourceCanvas(blob) {
+export async function sourceCanvas(blob,{signal}={}) {
+  await assertDecodableImage(blob,{signal});
+  signal?.throwIfAborted();
   const bitmap = await createImageBitmap(blob);
   try {
+    signal?.throwIfAborted();
     const scale = Math.min(1,2400/Math.max(bitmap.width,bitmap.height));
     const canvas = canvasOf(Math.max(1,Math.round(bitmap.width*scale)),Math.max(1,Math.round(bitmap.height*scale)));
     const ctx = context(canvas);
@@ -79,6 +84,24 @@ export function isolate(cv,source,box) {
   } finally {
     for (const mat of [rgba,rgb,labels,background,foreground]) mat.delete();
   }
+}
+
+// A region proposal is source-only. Reuse successful GrabCut work during the
+// OCR retry, but bound retained cutout pixels to one source frame.
+export function cacheFrameRegions(extract,maxPixels=2_000_000) {
+  const regions=new Map();
+  let remaining=maxPixels;
+  return box=>{
+    const key=[box.x,box.y,box.w,box.h].join(':');
+    if(regions.has(key))return regions.get(key);
+    const region=extract(box);
+    const size=region.w*region.h;
+    if(size<=remaining) {
+      regions.set(key,region);
+      remaining-=size;
+    }
+    return region;
+  };
 }
 
 // A closed round boundary can carry a multi-colour symbol as one movable object.

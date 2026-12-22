@@ -35,3 +35,6 @@ for(const folder of ['cmaps','standard_fonts','iccs','wasm']) {
     filter:path=>!path.includes('quickjs-eval')});
 }
 await copyFile('node_modules/pdfjs-dist/LICENSE',dest+'/pdf/LICENSE.txt');
+
+const revision = /^[0-9a-f]{40}$/.test(process.env.GITHUB_SHA || '') ? process.env.GITHUB_SHA : null;
+await writeFile(dest+'/release.json',JSON.stringify({revision})+'\n');
